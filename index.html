@@ -4,6 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Local Business Preview</title>
+    <meta
+      id="meta-description"
+      name="description"
+      content="Fast, reliable local services with upfront estimates and verified customer reviews."
+    />
+    <meta
+      id="og-title"
+      property="og:title"
+      content="Local Business Preview"
+    />
+    <meta
+      id="og-description"
+      property="og:description"
+      content="Fast, reliable local services with upfront estimates and verified customer reviews."
+    />
+    <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -257,6 +273,18 @@
               Request Free Quote
             </a>
             <a
+              id="hero-whatsapp-btn"
+              href="#contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+            <a
               href="#services"
               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold border transition hover:opacity-85"
               style="border-color: var(--hero-card-border); background-color: var(--hero-card-bg);"
@@ -420,6 +448,20 @@
                 <span id="contact-phone">Available via inquiry form</span>
               </a>
             </div>
+            <div id="contact-whatsapp-row" class="hidden flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <a
+                id="contact-whatsapp-link"
+                href="#contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-emerald-600 hover:underline"
+              >
+                Message on WhatsApp
+              </a>
+            </div>
           </div>
         </div>
 
@@ -539,24 +581,37 @@
             ? words[0].slice(0, 2).toUpperCase()
             : (words[0][0] + words[1][0]).toUpperCase();
 
-        document.title = name + " — " + niche + " in " + city;
-        document.getElementById("banner-name").textContent = name;
-        document.getElementById("nav-initials").textContent = initials;
-        document.getElementById("nav-name").textContent = name;
-        document.getElementById("nav-subtitle").textContent = niche + " · " + city;
-
-        document.getElementById("hero-city").textContent = city;
-        document.getElementById("hero-headline").textContent =
-          "Trusted " + niche + " in " + city;
-        document.getElementById("hero-subtext").textContent =
+        var titleNiche = niche.replace(/\b([a-z])/g, function (_, ch) {
+          return ch.toUpperCase();
+        });
+        var fullTitle = name + " — " + titleNiche + " in " + city;
+        var fullDesc =
           name + " delivers fast, dependable " + niche.toLowerCase() +
           " across " + city + " with clear upfront estimates and local accountability.";
 
-        document.getElementById("card-niche-label").textContent = niche;
+        document.title = fullTitle;
+        var metaDesc = document.getElementById("meta-description");
+        var ogTitle = document.getElementById("og-title");
+        var ogDesc = document.getElementById("og-description");
+        if (metaDesc) metaDesc.setAttribute("content", fullDesc);
+        if (ogTitle) ogTitle.setAttribute("content", fullTitle);
+        if (ogDesc) ogDesc.setAttribute("content", fullDesc);
+
+        document.getElementById("banner-name").textContent = name;
+        document.getElementById("nav-initials").textContent = initials;
+        document.getElementById("nav-name").textContent = name;
+        document.getElementById("nav-subtitle").textContent = titleNiche + " · " + city;
+
+        document.getElementById("hero-city").textContent = city;
+        document.getElementById("hero-headline").textContent =
+          "Trusted " + titleNiche + " in " + city;
+        document.getElementById("hero-subtext").textContent = fullDesc;
+
+        document.getElementById("card-niche-label").textContent = titleNiche;
         document.getElementById("card-name-label").textContent = name;
         document.getElementById("card-city-val").textContent = city;
 
-        document.getElementById("services-heading").textContent = niche + " Services";
+        document.getElementById("services-heading").textContent = titleNiche + " Services";
         document.getElementById("services-subtext").textContent =
           "Everything you need from a reliable " + niche.toLowerCase() + " team in " + city + ".";
         document.getElementById("contact-heading").textContent = "Contact " + name;
@@ -579,8 +634,9 @@
           document.getElementById("card-rating-val").textContent = ratingNum.toFixed(1) + " ★";
         }
 
-        // 4. Clickable tel: CTAs
+        // 4. Clickable tel: & WhatsApp CTAs
         var cleanTel = phone.replace(/[^\d+]/g, "");
+        var waDigits = phone.replace(/\D/g, "");
         if (cleanTel) {
           var navBtn = document.getElementById("nav-call-btn");
           navBtn.href = "tel:" + cleanTel;
@@ -593,6 +649,24 @@
           document.getElementById("card-phone-val").textContent = phone;
           document.getElementById("contact-phone").textContent = phone;
           document.getElementById("contact-phone-link").href = "tel:" + cleanTel;
+
+          if (waDigits.length >= 7) {
+            var waMsg = encodeURIComponent(
+              "Hi " + name + ", I saw your website preview and would like to request a quote."
+            );
+            var waHref = "https://wa.me/" + waDigits + "?text=" + waMsg;
+            var heroWaBtn = document.getElementById("hero-whatsapp-btn");
+            var contactWaRow = document.getElementById("contact-whatsapp-row");
+            var contactWaLink = document.getElementById("contact-whatsapp-link");
+            if (heroWaBtn) {
+              heroWaBtn.href = waHref;
+              heroWaBtn.classList.remove("hidden");
+            }
+            if (contactWaRow && contactWaLink) {
+              contactWaLink.href = waHref;
+              contactWaRow.classList.remove("hidden");
+            }
+          }
         }
 
         // 5. 4-Card Niche-Aware Services Grid (pure inline SVG icons)
@@ -622,6 +696,24 @@
             ["Hot Towel Shave", "Classic straight-razor shave with soothing steam towels."],
             ["Walk-Ins & Appointments", "Consistent cuts for every age with minimal wait."]
           ],
+          "salon": [
+            ["Precision Cuts & Styling", "Tailored haircuts, blowouts, and event styling."],
+            ["Colour & Balayage", "Luminous colour, highlights, and gloss treatments."],
+            ["Hair Repair & Treatments", "Nourishing keratin and deep-conditioning rituals."],
+            ["Personal Consultations", "Expert advice matched to your texture and look."]
+          ],
+          "dental": [
+            ["Check-Ups & Hygiene", "Gentle exams, digital imaging, and thorough cleanings."],
+            ["Cosmetic & Whitening", "Safe brightening, bonding, and confident smile care."],
+            ["Restorative Dentistry", "Fillings, crowns, and natural-looking tooth repairs."],
+            ["Same-Week Urgent Care", "Prompt appointments when tooth pain can't wait."]
+          ],
+          "clinic": [
+            ["Comprehensive Consultations", "Unhurried assessments with clear, tailored plans."],
+            ["Preventive & Routine Care", "Proactive screenings to protect long-term health."],
+            ["Specialist Treatments", "Evidence-based care delivered in a calm setting."],
+            ["Flexible Appointments", "Fast booking with friendly local patient support."]
+          ],
           "beauty": [
             ["Custom Styling & Cuts", "Modern cuts, blowouts, and personalized consultations."],
             ["Skin & Facial Care", "Rejuvenating treatments tailored to your skin goals."],
@@ -639,6 +731,18 @@
             ["Drain & Sewer Clearing", "Unclog stubborn kitchen, bath, and main drains."],
             ["Water Heater Service", "Repair and install tank and tankless hot water units."],
             ["Fixture Upgrades", "Faucets, toilets, disposals, and shut-off valves."]
+          ],
+          "hvac": [
+            ["A/C Repair & Tune-Ups", "Fast cooling diagnostics and seasonal efficiency checks."],
+            ["Heating & Furnace Care", "Safe inspections, ignition fixes, and winter readiness."],
+            ["System Installations", "Right-sized high-efficiency units with upfront pricing."],
+            ["Airflow & Thermostat Setup", "Smart controls and balanced comfort room-to-room."]
+          ],
+          "clean": [
+            ["Deep & Standard Cleaning", "Thorough room-by-room checklists with spotless finishes."],
+            ["Move-In / Move-Out Cleans", "Reset kitchens, baths, and floors for handover."],
+            ["Office & Commercial Care", "Reliable scheduled upkeep for spotless workspaces."],
+            ["Eco-Safe Supplies", "Family- and pet-friendly products on every visit."]
           ],
           "handyman": [
             ["General Home Repairs", "Drywall, doors, trim, caulking, and punch-list fixes."],
